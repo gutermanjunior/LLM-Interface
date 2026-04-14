@@ -1,0 +1,11 @@
+# Framework para a interface de terminal
+textual==0.52.1
+
+# Abstração de APIs de LLMs
+litellm~=1.31.1
+
+# Contagem precisa de tokens (nível de hardware)
+tiktoken>=0.7.0
+
+# Gestão de variáveis de ambiente (.env)
+python-dotenv==1.0.1
