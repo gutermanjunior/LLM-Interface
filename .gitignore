@@ -1,0 +1,24 @@
+# Ambiente Virtual
+.venv/
+venv/
+env/
+bin/
+lib/
+include/
+
+# Configurações Sensíveis (NUNCA SUBIR)
+.env
+
+# Logs e Dados de Benchmarking
+*.log
+benchmark_data.json
+arena_benchmark.json
+
+# Python Cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# IDEs
+.vscode/
+.idea/

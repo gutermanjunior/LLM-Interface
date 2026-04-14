@@ -35,6 +35,16 @@ Notas de Versão (Changelog):
 ===============================================================================
 """
 
+# --- PATCH DE COMPATIBILIDADE PARA PYTHON 3.13+ ---
+import sys
+from types import ModuleType
+
+if 'imghdr' not in sys.modules:
+    imghdr_mock = ModuleType('imghdr')
+    imghdr_mock.what = lambda file, h=None: None
+    sys.modules['imghdr'] = imghdr_mock
+# --------------------------------------------------
+
 import os
 import time
 import json
@@ -235,7 +245,10 @@ class AdvancedArenaApp(App):
     .stat-line { height: 1; margin-bottom: 1; }
     .stat-label { width: 15; color: $text-muted; }
     .stat-value { color: $secondary; text-style: bold; }
-    .stat-label-small { font-size: 8; color: $text-disabled; }
+    .stat-label-small { 
+        text-style: italic;    /* Em vez de diminuir, usamos itálico */
+        color: $text-disabled; /* A cor fosca já dá a hierarquia visual necessária */
+    }
     
     #speed-graph { color: $success; height: 3; margin: 1 0; }
     #ctx-bar { margin: 1 0; }
