@@ -8,6 +8,7 @@ include/
 
 # Configurações Sensíveis (NUNCA SUBIR)
 .env
+litellm_uuid.txt
 
 # Logs e Dados de Benchmarking
 *.log
